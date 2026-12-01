@@ -1,0 +1,163 @@
+/*
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *  DFC Reskin — Caylent rebrand token layer
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *
+ *  Source of truth: docs/dfc-reskin/figma-tokens.md
+ *    Figma WIP  "Rebrand effort • 2026 SEP 08"  (6AQU2VprCcbqar3eWe3mNx / 6742:98306)
+ *    Figma DS   "-- Colors / NEW TAXONOMY: Color Schema / 21 Aug 2026" (3658:7054)
+ *
+ *  How it works
+ *    Portal-wide since 2026-09-17: index.html puts `data-skin` on <body>, so the
+ *    skin is on for every product and page. Module route wrappers still carry
+ *    their own `data-skin`; it marks the frames that were aligned to Figma.
+ *    Any value enables the skin for the whole document, shell included.
+ *    `:root:has(...)` lifts the skin to <html>, so Radix portals (sheets,
+ *    dialogs, selects) rendered on <body> are skinned too — no JS, no props.
+ *    Only runtime variables are overridden; every utility class keeps its
+ *    name, every component keeps its markup. Remove the body attribute → tokens snap back.
+ *
+ *  Layering
+ *    primitive  --caylent-black-*, --caylent-green-*   (DS "Caylent Blacks" / "Caylent Green")
+ *    semantic   --neutral-*, --action-primary-*, --body-*, --surface-*, shadcn --muted/--card...
+ *    aliases    Tailwind palette names DFC still uses raw (slate/gray/neutral-9xx, cx-portal-blue)
+ *
+ *  `html:root` (0,2,1) outranks `:root[data-theme='…']` (0,2,0) regardless of
+ *  import order; unlayered, so it also outranks Tailwind's `@layer theme`.
+ */
+
+html:root:has([data-skin]) {
+  /* ━━━ Primitive: Caylent Blacks (DS 3658:7054) ━━━ */
+  --caylent-black-0: #ffffff;
+  --caylent-black-50: #f8f8f8;
+  --caylent-black-100: #efefef;
+  --caylent-black-200: #cdcdcd;
+  --caylent-black-300: #adadad;
+  --caylent-black-400: #8d8d8d;
+  --caylent-black-500: #6f6f6f;
+  --caylent-black-600: #525252;
+  --caylent-black-700: #373737;
+  --caylent-black-750: #2a2a2a;
+  --caylent-black-800: #1d1d1d;
+  --caylent-black-900: #101010;
+
+  /* ━━━ Primitive: Caylent Green, rebrand ramp (DS 3658:7054) ━━━ */
+  --caylent-green-50: #fbfcf2;
+  --caylent-green-100: #d0ecc1; /* highlight surfaces (Active) */
+  --caylent-green-200: #97ca6f;
+  --caylent-green-300: #629944; /* button strokes */
+  --caylent-green-400: #3a8015; /* text buttons & text in buttons */
+  --caylent-green-500: #366618;
+  --caylent-green-600: #204704;
+  --caylent-green-700: #123200;
+  --caylent-green-750: #0e2800;
+  --caylent-green-800: #081902;
+  --caylent-green-900: #030901;
+
+  /* ━━━ Primitive: Disabled Green (DS Raw collection; actions only since DS sync v14 — form fields are neutral grey) ━━━ */
+  --disabled-green-50: #f9fbf7; /* Surface Action Secondary Disabled */
+  --disabled-green-200: #d2e0c8; /* Border Action Secondary Disabled */
+  --disabled-green-300: #cfd7c2; /* Text / Icon on disabled actions, Primary Disabled stroke */
+  --disabled-green-400: #c4cdba; /* Surface Action Primary Disabled */
+
+  /* ━━━ Semantic: neutral ramp ━━━ */
+  --neutral-0: var(--caylent-black-0);
+  --neutral-50: var(--caylent-black-50);
+  --neutral-100: var(--caylent-black-100);
+  --neutral-200: var(--caylent-black-200);
+  --neutral-300: var(--caylent-black-300);
+  --neutral-400: var(--caylent-black-400);
+  --neutral-500: var(--caylent-black-500);
+  --neutral-600: var(--caylent-black-700);
+  --neutral-700: var(--caylent-black-800);
+  /* DS Button (frames 6742:116628 / 7291:120638): secondary and ghost text sit on action-primary; hover goes darker (500). */
+  --text-on-transparent: var(--action-primary);
+  /* DS Menu Item Row (3660:6232): hover fills green-200; the active row keeps green-100 with a green-200 border. Matt, 2026-09-17. */
+  --sidenav-bg-hover: var(--action-primary-200);
+  /* Cases utilities (`*-cases-primary`, `--color-cxcentral-green`) follow the action colour. */
+  --cxcentral-green: var(--action-primary);
+
+  --action-secondary-0: var(--neutral-0);
+  --action-secondary-50: var(--neutral-50);
+  --action-secondary-100: var(--neutral-100);
+  --action-secondary-200: var(--neutral-200);
+  --action-secondary-300: var(--neutral-300);
+  --action-secondary-400: var(--neutral-400);
+  --action-secondary-500: var(--neutral-500);
+  --action-secondary-600: var(--neutral-600);
+  --action-secondary-700: var(--neutral-700);
+
+  /* ━━━ Semantic: text / surface ━━━ */
+  --body-primary: var(--caylent-black-800);
+  --body-on-dark: var(--caylent-black-100);
+  --surface-section: var(--caylent-black-0);
+  --surface-action-disabled: var(--disabled-green-400);
+  --surface-action-secondary-disabled: var(--disabled-green-50);
+  --border-action-disabled: var(--disabled-green-300);
+  --text-action-disabled: var(--disabled-green-300);
+  --surface-subtle: var(--caylent-black-50);
+  --table-header: var(--caylent-black-800);
+
+  /* ━━━ Semantic: action / primary ━━━ */
+  --action-primary-50: var(--caylent-green-50);
+  --action-primary-100: var(--caylent-green-100);
+  --action-primary-200: var(--caylent-green-200);
+  --action-primary-300: var(--caylent-green-300);
+  --action-primary: var(--caylent-green-400);
+  --action-primary-500: var(--caylent-green-500);
+  --action-primary-550: var(--caylent-green-500); /* ramp has no 550 */
+  --action-primary-600: var(--caylent-green-600);
+  --action-primary-650: var(--caylent-green-600); /* ramp has no 650 */
+  --action-primary-700: var(--caylent-green-700);
+  --action-primary-750: var(--caylent-green-750);
+  --action-primary-800: var(--caylent-green-800);
+
+  /* ━━━ Semantic: shadcn surfaces (were stock oklch greys) ━━━ */
+  --card: var(--caylent-black-0);
+  --card-foreground: var(--caylent-black-800);
+  --popover: var(--caylent-black-0);
+  --popover-foreground: var(--caylent-black-800);
+  --primary: var(--caylent-black-800);
+  --primary-foreground: var(--caylent-black-50);
+  --secondary: var(--caylent-black-100);
+  --secondary-foreground: var(--caylent-black-800);
+  --muted: var(--caylent-black-50);
+  --muted-foreground: var(--caylent-black-400);
+  --accent: var(--caylent-black-100);
+  --accent-foreground: var(--caylent-black-800);
+
+  /* ━━━ Aliases: Tailwind palette names DFC uses raw ━━━ */
+  --color-gray-50: var(--caylent-black-50);
+  --color-gray-100: var(--caylent-black-100);
+  --color-gray-200: var(--caylent-black-200);
+  --color-gray-300: var(--caylent-black-300);
+  --color-gray-400: var(--caylent-black-400);
+  --color-gray-500: var(--caylent-black-500);
+  --color-gray-600: var(--caylent-black-700);
+  --color-gray-700: var(--caylent-black-800);
+  --color-gray-950: var(--caylent-black-800);
+
+  --color-slate-50: var(--caylent-black-50);
+  --color-slate-100: var(--caylent-black-100);
+  --color-slate-300: var(--caylent-black-200);
+  --color-slate-400: var(--caylent-black-300);
+  --color-slate-500: var(--caylent-black-500);
+  --color-slate-600: var(--caylent-black-600);
+  --color-slate-800: var(--caylent-black-700);
+  --color-slate-900: var(--caylent-black-800);
+  --color-slate-950: var(--caylent-black-800);
+
+  --color-neutral-800: var(--caylent-black-700);
+  --color-neutral-900: var(--caylent-black-800);
+  --color-neutral-950: var(--caylent-black-800);
+
+  /* Brand-blue utilities inside DFC read as "primary" under the rebrand. */
+  --color-cx-portal-blue-50: var(--action-primary-50);
+  --color-cx-portal-blue-400: var(--action-primary);
+  --color-cx-portal-blue-500: var(--action-primary-500);
+
+  /* ━━━ Brand-blue shell variables still consumed outside the token layer ━━━ */
+  --cxportal-blue: var(--action-primary);
+  --color-cxportal-primary: var(--action-primary);
+  --color-black: var(--caylent-black-800);
+}

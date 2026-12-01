@@ -1,0 +1,25 @@
+/*
+ * Roboto — variable font covering weights 100-900 in a single file per style.
+ * The app uses 300/400/500/600/700/800, all served from these two faces.
+ *
+ * The wdth axis (Roboto's condensed widths) was pinned to 100 before
+ * compression since nothing uses condensed; only wght varies. Regenerate with
+ * fontTools if a condensed width is ever needed:
+ *   python -m fontTools.varLib.instancer -o out.ttf Roboto-VariableFont_wdth,wght.ttf wdth=100
+ *   python -m fontTools.ttLib.woff2 compress -o out.woff2 out.ttf
+ */
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Italic-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}

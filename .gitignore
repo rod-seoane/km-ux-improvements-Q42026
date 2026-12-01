@@ -1,0 +1,12 @@
+node_modules/
+dist-km-prototype/
+.km-prototype-cache/
+.scratchpad/
+coverage/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.tsbuildinfo
+.DS_Store

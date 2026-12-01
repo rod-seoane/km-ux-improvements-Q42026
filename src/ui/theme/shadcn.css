@@ -1,0 +1,921 @@
+/* `vendor` (third-party sheets, see vendor.css) must sit beneath every Tailwind layer, whichever sheet loads first. */
+@layer vendor;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './fonts.css';
+@import './dfc-skin.css';
+
+@theme {
+  /*
+   * Override Tailwind's default spacing unit (.25rem) to ensure minimum 4px spacing.
+   * This prevents margin, padding and spacing from shrinking at small font sizes
+   * but allows them to grow if the user has a larger font size
+   */
+  --spacing: max(4px, 0.25rem);
+
+  /* Typography scale for body text - Tailwind text-* utilities */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+
+  /* Typography scale for headings - maps to text-2xl through text-5xl */
+  --text-2xl: 24px; /* H3 size */
+  --text-3xl: 28px; /* H2 size */
+  --text-4xl: 32px; /* H1 size */
+  --text-5xl: 32px; /* Same as H1 */
+
+  /* Heading-specific font sizes for semantic elements and utility classes */
+  --text-h1: 32px;
+  --text-h2: 28px;
+  --text-h3: 24px;
+  --text-h4: 20px;
+  --text-h5: 18px;
+  --text-h6: 16px;
+
+  /* Line heights for body text scale. Tailwind v4 reads `--text-{size}--line-height`;
+   * the `--line-height-*` names below are kept for the leading-* utilities. */
+  --text-xs--line-height: 16px;
+  --text-sm--line-height: 20px;
+  --text-base--line-height: 20px;
+  --text-lg--line-height: 24px;
+  --text-xl--line-height: 28px;
+  --text-2xl--line-height: 30px;
+  --text-3xl--line-height: 34px;
+  --text-4xl--line-height: 44px;
+  --text-5xl--line-height: 44px;
+
+  --line-height-xs: 16px;
+  --line-height-sm: 20px;
+  --line-height-base: 20px;
+  --line-height-lg: 24px;
+  --line-height-xl: 28px;
+  --line-height-2xl: 30px;
+  --line-height-3xl: 34px;
+  --line-height-4xl: 44px;
+  --line-height-5xl: 44px;
+
+  /* Line heights for headings */
+  --line-height-h1: 44px;
+  --line-height-h2: 34px;
+  --line-height-h3: 30px;
+  --line-height-h4: 28px;
+  --line-height-h5: 24px;
+  --line-height-h6: 24px;
+
+  /* Caption typography - for tags, chips, and table headers */
+  --text-caption-read-lg: 12px;
+  --line-height-caption-read-lg: 20px;
+  --text-caption-read: 10px;
+  --line-height-caption-read: 12px;
+  --text-caption-action-lg: 14px;
+  --line-height-caption-action-lg: 20px;
+  --text-caption-action: 12px;
+  --line-height-caption-action: 20px;
+
+  /* Body font — also backs the `font-sans` utility */
+  --font-sans: 'Roboto', system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  /* Font weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-extrabold: 800;
+
+  /* --color-*: initial; */
+  --color-black: oklch(0 0 260.68);
+  --color-black-100: oklch(0.14 0.0721 275.93);
+  --color-white: oklch(1 0 260.68);
+  --color-yellow: oklch(0.8374 0.1291 76.76);
+
+  --color-cxcentral-green: var(--cxcentral-green);
+  --color-cxportal-blue: var(--cxportal-blue);
+
+  /* Product Brand Colors */
+  --color-cases-primary: var(--cxcentral-green);
+  --color-cxcentral-primary: var(--cxcentral-green);
+  --color-cxportal-primary: #6488e9;
+
+  /* ━━━ NEW DESIGN SYSTEM BASE RAMPS ━━━ */
+
+  /* CxPortal Blue (50–800) */
+  --color-cx-portal-blue-50: #e3edfd;
+  --color-cx-portal-blue-100: #d9e7fd;
+  --color-cx-portal-blue-200: #a0c2f9;
+  --color-cx-portal-blue-300: #689df6;
+  --color-cx-portal-blue-400: #4285f4;
+  --color-cx-portal-blue-500: #3264b8;
+  --color-cx-portal-blue-550: #274e8f;
+  --color-cx-portal-blue-600: #1a3561;
+  --color-cx-portal-blue-650: #212c4d;
+  --color-cx-portal-blue-700: #182138;
+  --color-cx-portal-blue-750: #08111f;
+  --color-cx-portal-blue-800: #020408;
+
+  /* CxCentral Green (50–800) */
+  --color-cx-central-green-50: #e7f6f6;
+  --color-cx-central-green-100: #cfeced;
+  --color-cx-central-green-200: #86d1d3;
+  --color-cx-central-green-300: #3eb5b9;
+  --color-cx-central-green-400: #0ea2a7;
+  --color-cx-central-green-500: #0b8286;
+  --color-cx-central-green-550: #096a6e;
+  --color-cx-central-green-600: #075154;
+  --color-cx-central-green-650: #05393b;
+  --color-cx-central-green-700: #032021;
+  --color-cx-central-green-750: #010f0f;
+  --color-cx-central-green-800: #000303;
+
+  /* Caylent Purple */
+  --color-caylent-purple-50: #fcfdff;
+  --color-caylent-purple-100: #f8f9ff;
+  --color-caylent-purple-200: #e5e9ff;
+  --color-caylent-purple-300: #d6d7ff;
+  --color-caylent-purple-400: #b2a3ff;
+  --color-caylent-purple-500: #917aff;
+  --color-caylent-purple-600: #8565f2;
+  --color-caylent-purple-700: #7950e5;
+  --color-caylent-purple-750: #6530b9;
+  --color-caylent-purple-800: #51078f;
+
+  /* Caylent Green — brand ramp for the cxcentral & cases themes.
+   * No 550/650 shades exist in the brand palette; the action-primary aliases
+   * for those slots fall back to 500/600 (see the data-theme block below). */
+  --color-caylent-green-50: #fbfcf2;
+  --color-caylent-green-100: #e8f7da;
+  --color-caylent-green-200: #c2ecaa;
+  --color-caylent-green-300: #8dc46b;
+  --color-caylent-green-400: #6a9949;
+  --color-caylent-green-500: #5f7a34;
+  --color-caylent-green-600: #395718;
+  --color-caylent-green-700: #1c3f13;
+  --color-caylent-green-750: #0d3310;
+  --color-caylent-green-800: #00270e;
+
+  /* Pronetx Greys (0–700) */
+  --color-gray: var(--color-gray-100);
+  --color-gray-0: #ffffff;
+  --color-gray-50: #f8f8f8;
+  --color-gray-100: #eff1f3;
+  --color-gray-200: #d9dce0;
+  --color-gray-300: #aab0b8;
+  --color-gray-400: #7a828c;
+  --color-gray-500: #4b535e;
+  --color-gray-600: #323840;
+  --color-gray-700: #021920;
+
+  /* Golden (50–700) */
+  --color-golden: var(--color-golden-400);
+  --color-golden-50: #fdf8ef;
+  --color-golden-100: #fbeed8;
+  --color-golden-200: #f7ddb1;
+  --color-golden-300: #f1c780;
+  --color-golden-400: #eaa93c;
+  --color-golden-500: #c79033;
+  --color-golden-600: #815d21;
+  --color-golden-700: #2f220c;
+
+  /* Blue (50–700) */
+  --color-blue: var(--color-blue-400);
+  --color-blue-50: #eef3fb;
+  --color-blue-100: #d6e2f5;
+  --color-blue-200: #a4beea;
+  --color-blue-300: #5a89d8;
+  --color-blue-400: #2859ab;
+  --color-blue-500: #1f4584;
+  --color-blue-600: #11274a;
+  --color-blue-700: #060d19;
+
+  /* Green (50–700) */
+  --color-green: var(--color-green-400);
+  --color-green-50: #f3fbee;
+  --color-green-100: #ddf4d2;
+  --color-green-200: #b5e89c;
+  --color-green-300: #87d95e;
+  --color-green-400: #67d034;
+  --color-green-500: #4b9924;
+  --color-green-600: #244a11;
+  --color-green-700: #0c1906;
+
+  /* Red (50–700) */
+  --color-red: var(--color-red-400);
+  --color-red-50: #fef1f4;
+  --color-red-100: #fbc6d4;
+  --color-red-200: #f792ac;
+  --color-red-300: #f3547d;
+  --color-red-400: #ef2056;
+  --color-red-500: #ab0c36;
+  --color-red-600: #690821;
+  --color-red-700: #130106;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* DS Button: text on a transparent (secondary / ghost) fill. Runtime var so a skin can retint it. */
+    --text-on-transparent: var(--action-primary-500);
+    color: var(--body-primary);
+    background-color: var(--surface-section);
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius));
+  --radius-md: calc(var(--radius) * 2);
+  --radius-lg: calc(var(--radius) * 4);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ━━━ NEW DESIGN SYSTEM SEMANTIC ALIASES ━━━ */
+
+  /* Content Action / Primary (theme-dependent) */
+  --color-action-primary-50: var(--action-primary-50);
+  --color-action-primary-100: var(--action-primary-100);
+  --color-action-primary-200: var(--action-primary-200);
+  --color-action-primary-300: var(--action-primary-300);
+  --color-action-primary: var(--action-primary);
+  --color-action-primary-500: var(--action-primary-500);
+  --color-action-primary-550: var(--action-primary-550);
+  --color-action-primary-600: var(--action-primary-600);
+  --color-action-primary-650: var(--action-primary-650);
+  --color-action-primary-700: var(--action-primary-700);
+  --color-action-primary-750: var(--action-primary-750);
+  --color-action-primary-800: var(--action-primary-800);
+
+  /* Neutral (references Pronetx Greys) */
+  --color-neutral-0: var(--neutral-0);
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+
+  /* Content Action / Secondary (references Pronetx Greys) */
+  --color-action-secondary-0: var(--action-secondary-0);
+  --color-action-secondary-50: var(--action-secondary-50);
+  --color-action-secondary-100: var(--action-secondary-100);
+  --color-action-secondary-200: var(--action-secondary-200);
+  --color-action-secondary-300: var(--action-secondary-300);
+  --color-action-secondary-400: var(--action-secondary-400);
+  --color-action-secondary-500: var(--action-secondary-500);
+  --color-action-secondary-600: var(--action-secondary-600);
+  --color-action-secondary-700: var(--action-secondary-700);
+
+  /* Success (references Green) */
+  --color-success-50: var(--success-50);
+  --color-success-100: var(--success-100);
+  --color-success-200: var(--success-200);
+  --color-success-300: var(--success-300);
+  --color-success-400: var(--success-400);
+  --color-success-500: var(--success-500);
+  --color-success-600: var(--success-600);
+  --color-success-700: var(--success-700);
+
+  /* Warning (references Golden) */
+  --color-warning-50: var(--warning-50);
+  --color-warning-100: var(--warning-100);
+  --color-warning-200: var(--warning-200);
+  --color-warning-300: var(--warning-300);
+  --color-warning-400: var(--warning-400);
+  --color-warning-500: var(--warning-500);
+  --color-warning-600: var(--warning-600);
+  --color-warning-700: var(--warning-700);
+
+  /* Error (references Red) */
+  --color-error-50: var(--error-50);
+  --color-error-100: var(--error-100);
+  --color-error-200: var(--error-200);
+  --color-error-300: var(--error-300);
+  --color-error-400: var(--error-400);
+  --color-error-500: var(--error-500);
+  --color-error-600: var(--error-600);
+  --color-error-700: var(--error-700);
+
+  /* Info (references Blue) */
+  --color-info-50: var(--info-50);
+  --color-info-100: var(--info-100);
+  --color-info-200: var(--info-200);
+  --color-info-300: var(--info-300);
+  --color-info-400: var(--info-400);
+  --color-info-500: var(--info-500);
+  --color-info-600: var(--info-600);
+  --color-info-700: var(--info-700);
+
+  /* Semantic text/surface */
+  --color-body-primary: var(--body-primary);
+  --color-body-on-dark: var(--body-on-dark);
+  --color-surface-section: var(--surface-section);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-table-header: var(--table-header);
+  --color-page-title: var(--page-title);
+  --color-ai-generated: var(--ai-generated);
+
+  /* ━━━ BUTTON DESIGN SYSTEM TOKENS ━━━ */
+
+  /* Surface */
+  --color-surface-action-primary: var(--color-action-primary);
+  --color-surface-action-secondary: var(--color-neutral-100);
+  /* DS pattern (confirmed by the DS owner, 2026-09-10): hover goes darker. */
+  --color-surface-action-hover-primary: var(--color-action-primary-500);
+  --color-surface-action-hover-secondary: var(--color-neutral-50);
+  --color-surface-action-hover-tertiary: var(--color-neutral-300);
+  --color-surface-disabled: var(--surface-disabled);
+  --color-surface-action-disabled: var(--surface-action-disabled);
+
+  /* Border — "Border Actions" groups: Primary / Secondary / Tertiary, each Default / Hover / Disabled */
+  --color-border-active-primary: var(--color-action-primary-300);
+  --color-border-active-primary-hover: var(--color-action-primary-500);
+  --color-border-active-secondary: var(--color-neutral-300);
+  --color-border-active-secondary-hover: var(--color-neutral-400);
+  --color-border-active-tertiary: var(--color-neutral-100);
+  --color-border-active-tertiary-hover: var(--color-neutral-200);
+  --color-border-active-disabled: var(--border-action-disabled);
+  --color-surface-action-secondary-disabled: var(--surface-action-secondary-disabled);
+  --color-text-action-disabled: var(--text-action-disabled);
+  --color-border-disabled: var(--border-disabled);
+  --color-border-field-hover: var(--color-action-primary);
+
+  /* Text */
+  --color-text-on-primary: var(--color-neutral-50); /* DS Button: text on a primary fill is Neutral 50 */
+  --color-text-on-secondary: var(--color-neutral-700);
+  --color-text-on-transparent: var(--text-on-transparent);
+  --color-text-field-hover: var(--color-action-primary-500);
+  --color-text-field-disabled: var(--text-disabled);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: var(--error-500);
+  --border: var(--neutral-600);
+  --input: var(--neutral-600);
+  --ring: var(--action-primary);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Hide scrollbar but allow scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@tailwind utilities;
+
+@layer utilities {
+  /* Heading typography utilities - can be applied to any element */
+  .text-h1 {
+    font-size: var(--text-h1);
+    line-height: var(--line-height-h1);
+  }
+
+  .text-h2 {
+    font-size: var(--text-h2);
+    line-height: var(--line-height-h2);
+  }
+
+  .text-h3 {
+    font-size: var(--text-h3);
+    line-height: var(--line-height-h3);
+  }
+
+  .text-h4 {
+    font-size: var(--text-h4);
+    line-height: var(--line-height-h4);
+  }
+
+  .text-h5 {
+    font-size: var(--text-h5);
+    line-height: var(--line-height-h5);
+  }
+
+  .text-h6 {
+    font-size: var(--text-h6);
+    line-height: var(--line-height-h6);
+  }
+
+  /* Caption typography utilities - for tags, chips, and table headers */
+  .text-caption-read-lg {
+    font-size: var(--text-caption-read-lg);
+    line-height: var(--line-height-caption-read-lg);
+  }
+
+  .text-caption-read {
+    font-size: var(--text-caption-read);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.4px;
+    line-height: var(--line-height-caption-read);
+  }
+
+  .text-caption-action-lg {
+    font-size: var(--text-caption-action-lg);
+    line-height: var(--line-height-caption-action-lg);
+    text-transform: uppercase;
+  }
+
+  .text-caption-action {
+    font-size: var(--text-caption-action);
+    line-height: var(--line-height-caption-action);
+    text-transform: uppercase;
+  }
+
+  .bg-cxcentral-primary {
+    background-color: var(--color-cxcentral-green);
+  }
+
+  .text-cxcentral-primary {
+    color: var(--color-cxcentral-green);
+  }
+
+  .border-cxcentral-primary {
+    border-color: var(--color-cxcentral-green);
+  }
+
+  .bg-cxportal-primary {
+    background-color: var(--color-cxportal-primary);
+  }
+
+  .text-cxportal-primary {
+    color: var(--color-cxportal-primary);
+  }
+
+  .border-cxportal-primary {
+    border-color: var(--color-cxportal-primary);
+  }
+  .bg-cases-primary {
+    background-color: var(--color-cxcentral-green) !important;
+  }
+  .text-cases-primary {
+    color: var(--color-cxcentral-green) !important;
+  }
+  .border-cases-primary {
+    border-color: var(--color-cxcentral-green) !important;
+  }
+  .hover-bg-cases-primary {
+    &:hover {
+      background-color: var(--color-cxcentral-green) !important;
+    }
+  }
+
+  /* Override: Extends default shadcn config to add scrollbar-gutter for stable layout.
+     This prevents layout shift when scrollbars appear/disappear */
+  .scrollbar-gutter-stable {
+    scrollbar-gutter: stable;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+  }
+
+  /* Semantic heading styles with automatic typography and spacing */
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--line-height-h1);
+    margin-bottom: 4px;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--line-height-h2);
+    margin-bottom: 4px;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--line-height-h3);
+    margin-bottom: 4px;
+  }
+
+  h4 {
+    font-size: var(--text-h4);
+    line-height: var(--line-height-h4);
+    margin-bottom: 8px;
+  }
+
+  h5 {
+    font-size: var(--text-h5);
+    line-height: var(--line-height-h5);
+    margin-bottom: 8px;
+  }
+
+  h6 {
+    font-size: var(--text-h6);
+    line-height: var(--line-height-h6);
+    margin-bottom: 8px;
+  }
+}
+
+.hover-outline:hover {
+  outline: 2px solid oklch(0.54 0.035 265.11);
+}
+
+/* Set base font size to 14px for consistent typography scale */
+html {
+  font-size: 14px;
+}
+
+:root {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  /* Document canvas = shell surface, so overscroll never reveals white behind the page (bug bash 2026-09-18). */
+  background-color: var(--surface-shell);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --radius: var(--spacing);
+  --radius: var(--spacing);
+  --top-bar-height: 52px;
+  --main-content-height: calc(100vh - var(--top-bar-height));
+  --sidenav-collapsed-width: 48px;
+  --sidenav-expanded-width: 240px;
+  --sidenav-width: var(--sidenav-collapsed-width);
+  --main-content-width-collapsed: calc(100% - var(--sidenav-collapsed-width));
+  --main-content-width-expanded: calc(100% - var(--sidenav-expanded-width));
+  --background: var(--surface-section);
+  --foreground: var(--body-primary);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: var(--error-500);
+  --border: var(--neutral-200);
+  --input: var(--neutral-200);
+  --ring: var(--action-primary);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  --cxcentral-green: var(--color-caylent-green-400);
+  --cxportal-blue: #4285f4;
+
+  /* ━━━ App shell (Figma "Rebrand effort • 2026 SEP 08", brand frame 6742:98575) ━━━
+   * One light shell for every product: page, side nav and top bar share
+   * --surface-shell; rows are 220×33 pills; the active row is the action tint. */
+  --surface-shell: var(--neutral-100);
+  --page-title: var(--body-primary);
+  /* Disabled form fields (DS sync v14: neutral grey) and disabled actions (skins retarget the action set to the DS "Disabled Green" ramp). */
+  --surface-disabled: var(--neutral-100);
+  --border-disabled: var(--neutral-200);
+  --text-disabled: var(--neutral-300);
+  --surface-action-disabled: var(--neutral-100);
+  --surface-action-secondary-disabled: var(--neutral-100);
+  --border-action-disabled: var(--neutral-200);
+  --text-action-disabled: var(--neutral-300);
+  --topbar-bg: var(--surface-shell);
+  --topbar-border: transparent;
+
+  --sidenav-bg: var(--surface-shell);
+  --sidenav-text-default: var(--body-primary);
+  --sidenav-text-active: var(--body-primary);
+  --sidenav-text-hover: var(--body-primary);
+  --sidenav-text-muted: var(--neutral-600);
+  --sidenav-bg-hover: var(--neutral-0);
+  --sidenav-bg-active: var(--action-primary-100);
+  --sidenav-border-active: var(--action-primary-200);
+  --sidenav-primary-color: var(--action-primary);
+  --sidenav-toggle-icon: var(--body-primary);
+  --sidenav-divider: var(--neutral-200);
+  --sidenav-trunk: var(--neutral-200);
+  --sidenav-row-shadow:
+    inset 0 1px 2px rgb(255 255 255 / 0.25), 0 4px 8px rgb(0 0 0 / 0.06), inset 0 -1px 1px rgb(0 0 0 / 0.05);
+
+  /* INTERNAL badge for internal-only modules and pages (PRDENG-3825). Sampled from the
+   * Figma export of 6112:98131; none of these sit on the Caylent green ramp yet. */
+  --internal-badge-bg: #ddf4d2;
+  --internal-badge-border: #60ac37;
+  --internal-badge-text: #4b9924;
+
+  /* ━━━ NEW DESIGN SYSTEM RUNTIME VALUES ━━━ */
+
+  /* Semantic text/surface */
+  --body-primary: #021920;
+  --body-on-dark: #eff1f3;
+  --surface-section: #ffffff;
+  --surface-subtle: #f9fafc;
+  --table-header: #18293f;
+  /* Words an AI wrote that the author hasn't changed (Figma cxportal-purple/700). */
+  --ai-generated: var(--color-caylent-purple-700);
+
+  /* Neutral — references Pronetx Greys (same for all themes) */
+  --neutral-0: var(--color-gray-0);
+  --neutral-50: var(--color-gray-50);
+  --neutral-100: var(--color-gray-100);
+  --neutral-200: var(--color-gray-200);
+  --neutral-300: var(--color-gray-300);
+  --neutral-400: var(--color-gray-400);
+  --neutral-500: var(--color-gray-500);
+  --neutral-600: var(--color-gray-600);
+  --neutral-700: var(--color-gray-700);
+
+  /* Content Action / Secondary — references Pronetx Greys (same for all themes) */
+  --action-secondary-0: var(--color-gray-0);
+  --action-secondary-50: var(--color-gray-50);
+  --action-secondary-100: var(--color-gray-100);
+  --action-secondary-200: var(--color-gray-200);
+  --action-secondary-300: var(--color-gray-300);
+  --action-secondary-400: var(--color-gray-400);
+  --action-secondary-500: var(--color-gray-500);
+  --action-secondary-600: var(--color-gray-600);
+  --action-secondary-700: var(--color-gray-700);
+
+  /* Status — references base ramps (same for all themes) */
+  --success-50: var(--color-green-50);
+  --success-100: var(--color-green-100);
+  --success-200: var(--color-green-200);
+  --success-300: var(--color-green-300);
+  --success-400: var(--color-green-400);
+  --success-500: var(--color-green-500);
+  --success-600: var(--color-green-600);
+  --success-700: var(--color-green-700);
+
+  --warning-50: var(--color-golden-50);
+  --warning-100: var(--color-golden-100);
+  --warning-200: var(--color-golden-200);
+  --warning-300: var(--color-golden-300);
+  --warning-400: var(--color-golden-400);
+  --warning-500: var(--color-golden-500);
+  --warning-600: var(--color-golden-600);
+  --warning-700: var(--color-golden-700);
+
+  --error-50: var(--color-red-50);
+  --error-100: var(--color-red-100);
+  --error-200: var(--color-red-200);
+  --error-300: var(--color-red-300);
+  --error-400: var(--color-red-400);
+  --error-500: var(--color-red-500);
+  --error-600: var(--color-red-600);
+  --error-700: var(--color-red-700);
+
+  --info-50: var(--color-blue-50);
+  --info-100: var(--color-blue-100);
+  --info-200: var(--color-blue-200);
+  --info-300: var(--color-blue-300);
+  --info-400: var(--color-blue-400);
+  --info-500: var(--color-blue-500);
+  --info-600: var(--color-blue-600);
+  --info-700: var(--color-blue-700);
+
+  /* Content Action / Primary — default to cxportal */
+  --action-primary-50: var(--color-cx-portal-blue-50);
+  --action-primary-100: var(--color-cx-portal-blue-100);
+  --action-primary-200: var(--color-cx-portal-blue-200);
+  --action-primary-300: var(--color-cx-portal-blue-300);
+  --action-primary: var(--color-cx-portal-blue-400);
+  --action-primary-500: var(--color-cx-portal-blue-500);
+  --action-primary-550: var(--color-cx-portal-blue-550);
+  --action-primary-600: var(--color-cx-portal-blue-600);
+  --action-primary-650: var(--color-cx-portal-blue-650);
+  --action-primary-700: var(--color-cx-portal-blue-700);
+  --action-primary-750: var(--color-cx-portal-blue-750);
+  --action-primary-800: var(--color-cx-portal-blue-800);
+}
+
+/* ━━━ NEW: App-wide theme overrides for action-primary ━━━ */
+/* These apply when data-theme is set on <html> by GlobalProvider */
+:root[data-theme='cxcentral'],
+:root[data-theme='cases'] {
+  --action-primary-50: var(--color-caylent-green-50);
+  --action-primary-100: var(--color-caylent-green-100);
+  --action-primary-200: var(--color-caylent-green-200);
+  --action-primary-300: var(--color-caylent-green-300);
+  --action-primary: var(--color-caylent-green-400);
+  --action-primary-500: var(--color-caylent-green-500);
+  /* The Caylent ramp has no 550/650 — alias the nearest shade rather than
+   * letting these inherit the cxportal blue defaults from :root. */
+  --action-primary-550: var(--color-caylent-green-500);
+  --action-primary-600: var(--color-caylent-green-600);
+  --action-primary-650: var(--color-caylent-green-600);
+  --action-primary-700: var(--color-caylent-green-700);
+  --action-primary-750: var(--color-caylent-green-750);
+  --action-primary-800: var(--color-caylent-green-800);
+}
+
+/*
+ * Must stay inside @layer base. An unlayered declaration outranks everything in
+ * @layer utilities no matter how specific, so at the top level this rule silently
+ * defeated every font-weight and text-decoration utility applied to a link —
+ * `hover:underline` on an <a> rendered as nothing at all.
+ *
+ * text-decoration duplicates Tailwind's own preflight rule and is kept only to
+ * leave this a pure layering change.
+ */
+@layer base {
+  a {
+    font-weight: 500;
+    text-decoration: inherit;
+  }
+}
+
+/*
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+*/
+#root {
+  width: 100vw;
+}
+
+/* Customize website's scrollbar like Mac OS
+Not supports in Firefox and IE */
+
+/* total width */
+.scrollbar-custom::-webkit-scrollbar {
+  background-color: transparent;
+  width: 8px;
+  height: 8px;
+}
+
+/* background of the scrollbar except button or resizer */
+.scrollbar-custom::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar-track:hover {
+  background-color: var(--color-neutral-100);
+}
+
+/* scrollbar itself */
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background-color: var(--color-neutral-300);
+  border-radius: 8px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-neutral-400);
+}
+
+/* set button(top and bottom of the scrollbar) */
+.scrollbar-custom::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* separator */
+.separator {
+  display: block;
+  position: relative;
+  width: 2px;
+  margin-right: 10px;
+}
+
+.separator:after {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 20%;
+  width: 2px;
+  background-color: var(--color-cxcentral-green);
+  content: '';
+}
+
+.separator:before {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 70%;
+  width: 2px;
+  background-color: black;
+  content: '';
+}
+
+/* Reset all styles within this container to browser defaults to prevent parent CSS from affecting injected HTML */
+.reset-html,
+.reset-html * {
+  all: revert;
+}
+
+/* Sensible defaults for common elements after reset */
+.reset-html {
+  color: inherit;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+
+.reset-html img {
+  max-width: 100%;
+  height: auto;
+}
+
+.reset-html table {
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+.reset-html iframe {
+  max-width: 100%;
+}
+
+/* Anchor styling inside reset container uses primary color passed via inline var */
+.reset-html a {
+  color: var(--primary-color) !important;
+  text-decoration: underline;
+}
+
+.reset-html a:visited {
+  color: var(--primary-color) !important;
+}
+
+.reset-html a:hover {
+  color: var(--primary-color) !important;
+  opacity: 0.85;
+}
