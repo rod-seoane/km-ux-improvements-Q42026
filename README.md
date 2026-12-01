@@ -4,7 +4,7 @@ Standalone React prototype for the CxPortal Knowledge Management improvements. I
 
 ## Run locally
 
-Requires Node.js 22.12 or newer and npm 10 or newer.
+Requires Node.js 22.x (22.12 or newer) and npm 10 or newer.
 
 ```sh
 npm ci
@@ -40,3 +40,15 @@ Build output is written to `dist-km-prototype/`. Preview supports the prototype'
 The prototype preserves its CxPortal shared UI components and tokens in this repository. Only the source and local assets needed by this prototype were extracted; the parent application's Git history, production clients and environment configuration are excluded. The small change-request metadata type is local-only.
 
 See [prototype details](docs/km-prototype.md) and [review notes](docs/km-figma-review-2026-11-25.md). Historical notes describe the original integration workspace.
+
+## Hosting
+
+### GitHub Pages
+
+The Pages workflow publishes `main` automatically to https://rod-seoane.github.io/km-ux-improvements-Q42026/. It builds with the repository asset prefix and hash-based navigation so shared page links and refreshes work on GitHub Pages.
+
+### Vercel
+
+Import this repository and deploy `main`. The committed `vercel.json` sets `npm ci`, `npm run build`, the `dist-km-prototype` output directory and article/workspace route rewrites. Node is pinned to the 22.x release line. No environment variables are needed; leave `BASE_PATH` and `VITE_ROUTER_MODE` unset on Vercel.
+
+Dependency deprecation messages are warnings. If a deployment fails, inspect the final error after the build command rather than the installation warnings.

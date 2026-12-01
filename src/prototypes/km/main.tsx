@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   createBrowserRouter,
+  createHashRouter,
   RouterProvider,
   Routes,
   Route,
@@ -208,6 +209,7 @@ function App() {
             )}
             <main className='min-h-0 flex-1'>
               <Routes>
+                <Route path='/' element={<Navigate to={url('/articles')} replace />} />
                 <Route
                   path={ROOT}
                   element={
@@ -259,7 +261,8 @@ function App() {
     </BreadcrumbSlotProvider>
   );
 }
-const router = createBrowserRouter([
+const createRouter = import.meta.env.VITE_ROUTER_MODE === 'hash' ? createHashRouter : createBrowserRouter;
+const router = createRouter([
   {
     path: '*',
     element: (

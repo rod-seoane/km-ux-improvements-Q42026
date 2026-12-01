@@ -14,6 +14,7 @@ const routeFallback: Connect.NextHandleFunction = (request, response, next) => {
   next();
 };
 export default defineConfig({
+  base: process.env.BASE_PATH ?? '/',
   plugins: [
     react(),
     tailwindcss(),

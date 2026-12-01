@@ -5,12 +5,12 @@
   "type": "module",
   "description": "Standalone Knowledge Management UX prototype for CxPortal — Q4 2026.",
   "engines": {
-    "node": ">=22.12.0",
+    "node": "22.x",
     "npm": ">=10"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5185 --strictPort",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/prepare-static.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 5185 --strictPort",
     "test": "vitest run",
     "test:watch": "vitest",
